@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lakshmi Boutique — Shop</title>
+  <style>
+    /* Reset & base */
+    :root{
+      --accent:#0e8b76;
+      --muted:#666;
+      --card:#fff;
+      --bg:#f7f7f8;
+      --maxw:1100px;
+      --whatsapp:#25D366;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#f8fafb 0%,var(--bg) 100%);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* container */
+    .wrap{
+      max-width:var(--maxw);
+      margin:28px auto;
+      padding:20px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,#ffdc6b,#ff9f7a);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#2b2b2b;
+      box-shadow:0 6px 18px rgba(15,15,15,0.06);
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    /* hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:18px;
+      align-items:start;
+      margin-bottom:20px;
+    }
+    .hero-card{
+      background:var(--card);
+      padding:18px;border-radius:12px;
+      box-shadow:0 6px 18px rgba(16,24,40,0.05);
+    }
+
+    /* left: gallery preview */
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+      gap:12px;
+      margin-top:12px;
+    }
+    .product{
+      background:#fff;border-radius:10px;padding:8px;
+      overflow:hidden;border:1px solid rgba(12,12,12,0.04);
+    }
+    .product img{width:100%;height:220px;object-fit:cover;border-radius:8px;display:block}
+    .product .meta{padding:8px 6px}
+    .product h3{font-size:14px;margin:0 0 6px}
+    .product p{margin:0;color:var(--muted);font-size:13px}
+
+    /* right: info panel */
+    .info{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .note{
+      background:linear-gradient(180deg,#fff,#fbfcfe);
+      padding:12px;border-radius:10px;border:1px solid rgba(10,10,10,0.03);
+      font-size:14px;
+    }
+    .note ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+    .btn-whatsapp{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;
+      background:var(--whatsapp);color:#fff;text-decoration:none;font-weight:600;
+      box-shadow:0 6px 18px rgba(37,211,102,0.18);
+    }
+    .small{
+      font-size:13px;color:var(--muted)
+    }
+
+    /* footer */
+    footer{
+      margin-top:22px;text-align:center;color:var(--muted);font-size:13px;
+    }
+
+    /* float whatsapp */
+    .float-whats{
+      position:fixed;right:18px;bottom:18px;
+      background:var(--whatsapp);color:#fff;border-radius:999px;padding:12px 14px;
+      display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;
+      box-shadow:0 12px 30px rgba(37,211,102,0.18);z-index:60;
+    }
+
+    /* responsive */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr}
+      .hero .hero-card{order:2}
+    }
+    @media (max-width:520px){
+      .product img{height:160px}
+      .brand h1{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">LB</div>
+        <div>
+          <h1>Lakshmi Boutique</h1>
+          <p class="lead">Traditional & modern dresses — affordable prices • fast delivery</p>
+        </div>
+      </div>
+
+      <div style="text-align:right">
+        <div class="small">Call / WhatsApp</div>
+        <div style="margin-top:6px">
+          <!-- WhatsApp link uses international format without spaces -->
+          <a class="btn-whatsapp" href="https://wa.me/918639299665?text=Hello%20Lakshmi%20Boutique,%20I%20want%20details%20about%20your%20products" target="_blank" rel="noopener">
+            ➤ WhatsApp: +91 86392 99665
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="hero">
+      <section class="hero-card">
+        <h2 style="margin:0 0 6px">Featured Collection</h2>
+        <p class="small">Browse the latest dresses and blouse back designs. Click any image to view full-size (opens in new tab).</p>
+
+        <div class="gallery-grid" aria-live="polite" style="margin-top:12px">
+          <!-- Product cards using the filenames you provided. Make sure those files are present in the same folder. -->
+          <div class="product">
+            <a href="IMG-20251023-WA0014[1].jpg" target="_blank"><img src="IMG-20251023-WA0014[1].jpg" alt="Yellow dress"></a>
+            <div class="meta">
+              <h3>Yellow & Blue Gown</h3>
+              <p>Flared gown with pleated border — comfortable cotton blend.</p>
+            </div>
+          </div>
+
+          <div class="product">
+            <a href="IMG-20251023-WA0019[1].jpg" target="_blank"><img src="IMG-20251023-WA0019[1].jpg" alt="White teal dress"></a>
+            <div class="meta">
+              <h3>Ivory & Teal Dress</h3>
+              <p>Light embroidery and pleated hem, ideal for daytime events.</p>
+            </div>
+          </div>
+
+          <div class="product">
+            <a href="IMG-20251028-WA0000.jpg" target="_blank"><img src="IMG-20251028-WA0000.jpg" alt="Pink blouse design"></a>
+            <div class="meta">
+              <h3>Pink Blouse — Bow Detail</h3>
+              <p>Pretty bow & puff sleeve — ready-to-stitch sample.</p>
+            </div>
+          </div>
+
+          <div class="product">
+            <a href="IMG-20251028-WA0001.jpg" target="_blank"><img src="IMG-20251028-WA0001.jpg" alt="Maroon scallop blouse"></a>
+            <div class="meta">
+              <h3>Maroon Scallop Back</h3>
+              <p>Scalloped neckline with border — suitable for sarees.</p>
+            </div>
+          </div>
+
+          <div class="product">
+            <a href="IMG-20251028-WA0002.jpg" target="_blank"><img src="IMG-20251028-WA0002.jpg" alt="Green blouse"></a>
+            <div class="meta">
+              <h3>Green Heart Back Blouse</h3>
+              <p>Heart-shaped back design with piping — elegant & neat.</p>
+            </div>
+          </div>
+
+          <div class="product">
+            <a href="IMG-20251028-WA0003.jpg" target="_blank"><img src="IMG-20251028-WA0003.jpg" alt="Blue floral gown"></a>
+            <div class="meta">
+              <h3>Blue Floral Gown</h3>
+              <p>Flowy printed gown — chiffon overlay for evening events.</p>
+            </div>
+          </div>
+
+          <div class="product">
+            <a href="IMG-20251028-WA0004.jpg" target="_blank"><img src="IMG-20251028-WA0004.jpg" alt="Green gown model"></a>
+            <div class="meta">
+              <h3>Olive Party Gown</h3>
+              <p>Puff sleeves with fringe detailing — party ready.</p>
+            </div>
+          </div>
+
+          <div class="product">
+            <a href="IMG-20251028-WA0005.jpg" target="_blank"><img src="IMG-20251028-WA0005.jpg" alt="Royal blue set"></a>
+            <div class="meta">
+              <h3>Royal Blue Suit</h3>
+              <p>Embroidered suit and dupatta — elegant wedding wear.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="info">
+        <div class="note">
+          <strong>Pickup & Delivery — Important</strong>
+          <ul>
+            <li>Your clothes material will be picked up from your home by our shop person.</li>
+            <li>The first-time pick-up is free.</li>
+            <li>All products are reasonably priced and we offer fast delivery.</li>
+          </ul>
+        </div>
+
+        <div class="note" style="display:flex;flex-direction:column;gap:8px">
+          <strong>Contact & Orders</strong>
+          <div class="small">For orders, custom stitching, or bulk enquiry:</div>
+          <a class="btn-whatsapp" href="https://wa.me/918639299665?text=Hello%20Lakshmi%20Boutique,%20I%20want%20to%20order%20or%20ask%20about%20a%20product." target="_blank" rel="noopener">
+            ➤ WhatsApp: +91 86392 99665
+          </a>
+          <div class="small">We reply over WhatsApp with payment & pickup details.</div>
+        </div>
+
+        <div class="note">
+          <strong>Admin / Seller (demo)</strong>
+          <p class="small">This area is front-end only. To add real products you need a server or CMS. For quick local editing, replace images or product text inside <code>index.html</code>.</p>
+          <p class="small">If you want, I can provide a simple GitHub Pages + instructions to publish this static site.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <strong>Lakshmi Boutique</strong> — All prices reasonable • Fast delivery • Pickup available
+    </footer>
+  </div>
+
+  <!-- floating WhatsApp quick access -->
+  <a class="float-whats" href="https://wa.me/918639299665?text=Hi%20Lakshmi%20Boutique" target="_blank" rel="noopener">WhatsApp • +91 86392 99665</a>
+</body>
+</html>
